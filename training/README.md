@@ -53,13 +53,7 @@ cd training
 | `yolo26m.pt` | Ultralytics 官方權重 | https://docs.ultralytics.com/ |
 | `best.pt` | 檔案大，且以非商業資料集訓練 | 需要時向作者索取 |
 
-## 自我檢查
-1. ODGT 的 fbox 與 YOLO 的正規化 xywh 各代表什麼？
-2. 為什麼圖片和標註檔要同名？data.yaml 怎麼把資料連起來？
-3. train、val、predict 各做什麼？best.pt 和 last.pt 什麼時候用？
-4. 為什麼 2 張練習圖的驗證結果只能確認流程？
 
-<details><summary>答案</summary>
 
 1. fbox 是全身框：左上角座標加上像素寬高；YOLO 用相對於圖片大小的中心座標和寬高（0–1）。
 2. Ultralytics 用同檔名把圖片對到標註；data.yaml 指定資料根目錄、train／val 子目錄和類別名稱。
