@@ -1,7 +1,8 @@
 from pathlib import Path
 import sys, cv2, torch, torchvision, torch.nn.functional as F
 from ultralytics import YOLO
-img = cv2.imread(sys.argv[1]); print("原圖", img.shape)
+IMG = sys.argv[1] if len(sys.argv) > 1 else str(Path.home() / "Documents/claude/data/mot20_hold/MOT20/train/MOT20-03/img1/000001.jpg")  # 不給路徑就用 MOT20-03 第 1 張
+img = cv2.imread(IMG); print("原圖", img.shape)
 net = YOLO(str(Path.home() / "Documents/claude/runs/yolo26/train/base_m960/weights/best.pt")).model.eval(); hd = net.model[-1]; hd.end2end = False
 net = net.fuse(verbose=False)
 feats = {}; hd.register_forward_pre_hook(lambda m, i: feats.__setitem__("x", list(i[0])))
