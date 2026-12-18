@@ -3,8 +3,6 @@
 MetroGuard 專題（擁擠月台重度遮擋行人偵測）的 YOLO26m 訓練流程，拆成 12 個步驟，一個步驟一個檔。
 共用的路徑設定和標註轉換函式放在 `config.py`。
 
-![訓練流程](figures/YOLO26m_實際訓練流程_橫式.png)
-
 ## 環境
 - Python 3.10、PyTorch 2.1、Ultralytics 8.4（conda 環境 `mrt-local`）。
 - 練習步驟只用 CPU。正式訓練需要 GPU（RTX 4050 Laptop 6 GB 約 7.8 小時）。
@@ -34,10 +32,6 @@ cd training
 | `11_CPU驗證.py` | 在 2 張練習圖上跑驗證（只確認流程） |
 | `12_推論.py` | 對練習圖做推論並存圖 |
 
-資料從標註到評估的完整流程：
-
-![資料流程](figures/YOLO26m_實際資料至評估流程_直式.png)
-
 ## 正式訓練設定（base_m960）
 | 項目 | 設定 |
 |---|---|
@@ -52,12 +46,3 @@ cd training
 | CrowdHuman 圖片與標註、練習 zip | 資料集授權不允許轉散布 | https://www.crowdhuman.org/ |
 | `yolo26m.pt` | Ultralytics 官方權重 | https://docs.ultralytics.com/ |
 | `best.pt` | 檔案大，且以非商業資料集訓練 | 需要時向作者索取 |
-
-
-
-1. fbox 是全身框：左上角座標加上像素寬高；YOLO 用相對於圖片大小的中心座標和寬高（0–1）。
-2. Ultralytics 用同檔名把圖片對到標註；data.yaml 指定資料根目錄、train／val 子目錄和類別名稱。
-3. train 更新權重；val 用標註評分；predict 輸出偵測框。best.pt 用來推論或再微調；last.pt 用來接續中斷的訓練。
-4. 資料量太小，而且這兩張圖訓練時已經用來挑輪數，不能代表模型在新資料上的表現。
-
-</details>
