@@ -1,0 +1,7 @@
+*.pt
+*.zip
+runs/
+crowdhuman_practice/
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
